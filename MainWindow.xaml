@@ -1,0 +1,87 @@
+<Window x:Class="TepeAda.MainWindow"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  Width="690" Height="200" WindowStyle="None" AllowsTransparency="True"
+  Background="{x:Null}" Topmost="True" ShowInTaskbar="False" ResizeMode="NoResize"
+  FontFamily="Segoe UI Variable Text, Segoe UI">
+  <Window.Resources>
+    <Style x:Key="Icon" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+      <Setter Property="FontSize" Value="15"/>
+    </Style>
+    <Style TargetType="Slider">
+      <Setter Property="Template"><Setter.Value>
+        <ControlTemplate TargetType="Slider">
+          <Grid Background="Transparent" Height="14">
+            <Border Height="5" CornerRadius="2.5" Background="#333A40"/>
+            <Track x:Name="PART_Track">
+              <Track.DecreaseRepeatButton><RepeatButton><RepeatButton.Template>
+                <ControlTemplate TargetType="RepeatButton"><Border Height="5" CornerRadius="2.5" Background="White"/></ControlTemplate>
+              </RepeatButton.Template></RepeatButton></Track.DecreaseRepeatButton>
+              <Track.Thumb><Thumb><Thumb.Template>
+                <ControlTemplate TargetType="Thumb"><Border Width="1" Background="Transparent"/></ControlTemplate>
+              </Thumb.Template></Thumb></Track.Thumb>
+            </Track>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value></Setter>
+    </Style>
+  </Window.Resources>
+  <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top">
+    <Path x:Name="LeftLip" Data="M0,0 L12,0 L12,12 C12,5 7,0 0,0 Z" Fill="Black" VerticalAlignment="Top"/>
+    <Border x:Name="Island" Width="200" Height="32" Background="Black"
+            CornerRadius="0,0,24,24" ClipToBounds="True">
+      <Grid>
+        <TextBlock x:Name="Mini" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        <DockPanel x:Name="Tabs" Margin="14,6" Height="26" VerticalAlignment="Top" Visibility="Collapsed">
+          <Button Content="Ada" Click="HomeTab"/>
+          <Button Content="Tepsi" Click="TrayTab"/>
+          <Button Content="&#xE713;" Style="{StaticResource Icon}" Click="Settings" DockPanel.Dock="Right"/>
+          <StackPanel x:Name="Apps" Orientation="Horizontal" DockPanel.Dock="Right"/>
+          <TextBlock x:Name="Info" Foreground="#8C9AA6" FontSize="11" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+        </DockPanel>
+        <DockPanel x:Name="TrayPage" Margin="18,42,18,12" Visibility="Collapsed">
+          <Button DockPanel.Dock="Right" Content="Boşalt" Click="ClearTray"/>
+          <TextBlock DockPanel.Dock="Top" Text="Dosyayı buraya sürükle" Foreground="#8C9AA6"/>
+          <ScrollViewer VerticalScrollBarVisibility="Auto"><WrapPanel x:Name="Files"/></ScrollViewer>
+        </DockPanel>
+        <Grid x:Name="Full" Width="630" Height="110" Margin="0,42,0,0" VerticalAlignment="Top" Visibility="Collapsed">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="112"/><ColumnDefinition Width="260"/>
+            <ColumnDefinition Width="130"/><ColumnDefinition Width="128"/>
+          </Grid.ColumnDefinitions>
+          <Border Width="100" Height="100" CornerRadius="13" Background="#1D242B" HorizontalAlignment="Left">
+            <Image x:Name="Art" Stretch="UniformToFill">
+              <Image.Clip><RectangleGeometry Rect="0,0,100,100" RadiusX="13" RadiusY="13"/></Image.Clip>
+            </Image>
+          </Border>
+          <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,10,0">
+            <TextBlock x:Name="Song" Text="Bir şey çalmıyor" Foreground="White" FontSize="15"
+                       FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+            <TextBlock x:Name="Artist" Foreground="#8C9AA6" TextTrimming="CharacterEllipsis"/>
+            <Slider x:Name="Seek" Margin="0,6" IsMoveToPointEnabled="True"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+              <Button Content="&#xE892;" Style="{StaticResource Icon}" Click="Prev"/>
+              <Button Content="&#xE768;" Style="{StaticResource Icon}" Click="Toggle"/>
+              <Button Content="&#xE893;" Style="{StaticResource Icon}" Click="Next"/>
+            </StackPanel>
+          </StackPanel>
+          <Border Grid.Column="2" Background="#1D242B" CornerRadius="13" Padding="8,10" Margin="3,0">
+            <StackPanel>
+              <TextBlock x:Name="WeatherTitle" Text="Weather" Foreground="White" FontSize="11" FontWeight="SemiBold"/>
+              <TextBlock x:Name="Weather" Text="Not configured" Foreground="#8C9AA6" FontSize="11" Margin="0,4,0,0" TextWrapping="Wrap"/>
+            </StackPanel>
+          </Border>
+          <Border Grid.Column="3" Background="#1D242B" CornerRadius="13" Padding="8,10" Margin="3,0">
+            <StackPanel>
+              <TextBlock x:Name="Cpu" Text="CPU: —" Foreground="White" FontSize="11"/>
+              <TextBlock x:Name="Ram" Text="RAM: —" Foreground="White" FontSize="11" Margin="0,4,0,0"/>
+              <TextBlock x:Name="Thermal" Text="Isı: —" Foreground="#8C9AA6" FontSize="10" Margin="0,4,0,0"/>
+            </StackPanel>
+          </Border>
+        </Grid>
+      </Grid>
+    </Border>
+    <Path x:Name="RightLip" Data="M12,0 L0,0 L0,12 C0,5 5,0 12,0 Z" Fill="Black" VerticalAlignment="Top"/>
+  </StackPanel>
+</Window>

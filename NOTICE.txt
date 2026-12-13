@@ -1,0 +1,2 @@
+Tepe Ada: tasarımı TheBoredTeam/boring.notch projesinden uyarlanmıştır (https://github.com/TheBoredTeam/boring.notch).
+Lisans: GPL-3.0 (bkz. LICENSE). Windows için C#/WPF ile yeniden yazım, 13.12.2026.
